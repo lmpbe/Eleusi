@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="it">
 <head>
@@ -87,11 +86,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .fsbtn svg{width:18px;height:18px}
 .status{flex:1;color:var(--muted);font-size:15px;padding-left:4px}
 .bar button{height:34px;padding:0 12px;font-size:15px}
-.scores{display:flex;flex-wrap:wrap;gap:6px;padding:6px 14px 8px}
-.chip{padding:3px 11px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;font-size:15px}
+.scores{display:flex;gap:5px;padding:4px 12px 6px;overflow-x:auto;scrollbar-width:none;cursor:pointer}
+.scores::-webkit-scrollbar{display:none}
+.chip{padding:2px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;font-size:14px;flex:none}
 .chip b{font-weight:700;margin-left:2px}
 .chip.now{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chipbtn{margin-left:auto;flex:none;height:28px;padding:0 12px;font-size:15px;border-radius:999px}
+.chipbtn{flex:none;height:26px;padding:0 10px;font-size:14px;border-radius:999px}
 .sheet{overflow-x:auto;margin:6px 0 4px}
 .sheet table{width:100%;font-variant-numeric:tabular-nums}
 .sheet th,.sheet td{white-space:nowrap;text-align:right}
@@ -101,32 +101,34 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .laws{padding-left:0;list-style:none}
 .laws li{margin:10px 0}
 .laws .law{font-size:19px;margin:2px 0 0}
-#board{flex:1;overflow-y:auto;padding:8px 14px 18px;border-top:1px solid var(--line)}
-.row{display:flex;align-items:center;gap:14px;padding:4px 0}
+#board{flex:1;overflow-y:auto;padding:6px 12px 14px;border-top:1px solid var(--line)}
+#app.board-only .bar,#app.board-only .scores,#app.board-only #panel{display:none}
+#app.board-only #board{border-top:none;padding-top:calc(env(safe-area-inset-top,0px) + 8px)}
+.row{display:flex;align-items:center;gap:10px;padding:2px 0}
 .main{position:relative;flex:none}
-.row:not(:last-child) .main::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:8px;margin-left:-1px;background:var(--line)}
-.side{display:flex;align-items:center;gap:6px;overflow-x:auto;min-width:0;flex:1;padding:3px 2px;scrollbar-width:thin}
+.row:not(:last-child) .main::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:4px;margin-left:-1px;background:var(--line)}
+.side{display:flex;align-items:center;gap:4px;overflow-x:auto;min-width:0;flex:1;padding:3px 2px;scrollbar-width:thin}
 .note{color:var(--muted);font-size:14px;white-space:nowrap}
-.group{display:flex;gap:3px;padding:3px;border:2px solid var(--ko);border-radius:9px;flex:none}
+.group{display:flex;gap:2px;padding:2px;border:2px solid var(--ko);border-radius:7px;flex:none}
 
-.card{--w:50px;width:var(--w);height:calc(var(--w)*1.3);flex:none;border-radius:7px;display:flex;align-items:center;justify-content:center;
+.card{--w:36px;width:var(--w);height:calc(var(--w)*1.3);flex:none;border-radius:7px;display:flex;align-items:center;justify-content:center;
   font-family:var(--serif);font-size:calc(var(--w)*.5);line-height:1;color:#fff;position:relative;border:none;padding:0;
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
 .card.c0{background:var(--red)}
 .card.c1{background:var(--blue)}
 .card.c2{background:var(--yellow);color:var(--yellow-ink)}
-.card.small{--w:38px}
+.card.small{--w:30px}
 .card.empty{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1.5px var(--line)}
-.card .who{position:absolute;top:3px;left:4px;font-family:"Alegreya Sans",system-ui,sans-serif;font-size:10px;line-height:1}
-.card.small .who{font-size:8px;top:2px;left:3px}
-.card.initial{outline:3px solid var(--start);outline-offset:3px}
+.card .who{position:absolute;top:2px;left:3px;font-family:"Alegreya Sans",system-ui,sans-serif;font-size:8px;line-height:1}
+.card.small .who{font-size:7px;top:1px;left:2px}
+.card.initial{outline:2px solid var(--start);outline-offset:2px}
 .note.start{color:var(--start);font-weight:700}
-.notice{background:var(--start);color:#fff;border-radius:8px;padding:6px 10px;font-size:15px;margin-bottom:6px}
+.notice{background:var(--start);color:#fff;border-radius:8px;padding:5px 10px;font-size:14px;line-height:1.3;margin-bottom:6px}
 .fresh{animation:drop .28s ease-out}
 @keyframes drop{from{transform:translateY(-8px);opacity:0}}
 @media (prefers-reduced-motion: reduce){.fresh{animation:none}}
 
-#panel{background:var(--surface);border-top:1px solid var(--line);padding:10px 14px 12px;max-height:62%;overflow-y:auto}
+#panel{background:var(--surface);border-top:1px solid var(--line);padding:8px 12px 10px;max-height:62%;overflow-y:auto}
 .last{font-size:15px;min-height:21px;margin-bottom:2px}
 .last.ok{color:var(--ok)} .last.ko{color:var(--ko)} .muted{color:var(--muted)}
 .turnline{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
@@ -134,17 +136,18 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .turnline .form{color:var(--muted);font-size:14px;white-space:nowrap}
 .timer{font-family:var(--serif);font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
 .timer.hurry{color:var(--ko)}
-.compose{display:flex;align-items:center;gap:6px;min-height:54px;margin-bottom:8px}
+.compose{display:flex;align-items:center;gap:6px;min-height:42px;margin-bottom:6px}
+.compose .timer{margin-left:auto;padding-left:8px;white-space:nowrap}
 .compose .plus{color:var(--muted)}
 .compose .help{color:var(--muted);font-size:14px;margin-left:6px;line-height:1.2}
 .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:6px}
-.keys button,.colors button{height:44px;font-size:20px}
+.keys button,.colors button{height:40px;font-size:19px}
 .colors{display:grid;grid-template-columns:1fr 1fr 1fr .8fr;gap:6px;margin-bottom:8px}
 .colors .colbtn{font-size:16px;font-weight:500;color:#fff;border:none}
 .colbtn.c0{background:var(--red)} .colbtn.c1{background:var(--blue)} .colbtn.c2{background:var(--yellow);color:var(--yellow-ink)}
 .colbtn.sel{outline:3px solid var(--ink);outline-offset:2px}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.actions button{height:48px;font-size:16px}
+.actions button{height:44px;font-size:16px}
 .actions .primary{font-size:17px}
 
 .law{font-family:var(--serif);font-size:22px;line-height:1.35;margin:4px 0 12px}
@@ -561,15 +564,14 @@ function panelHTML() {
   const curCard = curComplete() ? { n: +comp.num, c: comp.col } : null;
   const dup = dupCard(curCard ? [...comp.seq, curCard] : comp.seq);
   const canAdd = curComplete() && comp.seq.length < 2 && !dup, canPlay = total > 0 && !partial && !dup;
-  const top = (G.notice ? '<div class="notice" role="status">' + G.notice + "</div>" : "") + (G.last ? '<div class="last ' + (G.last.ok ? "ok" : "ko") + '">' + G.last.text + "</div>"
-    : '<div class="last muted">Nuova legge segreta. Le due carte iniziali, bordate di verde, la rispettano già.</div>');
+  const top = G.notice ? '<div class="notice" role="status">' + G.notice + "</div>" : "";
   const chips = comp.seq.map((c, i) => '<button class="card small c' + c.c + '" data-act="unseq" data-i="' + i + '" aria-label="Togli ' + c.n + " " + COL[c.c] + '">' + c.n + "</button>").join('<span class="plus">+</span>');
   const cur = comp.seq.length < 3 ? (comp.seq.length ? '<span class="plus">+</span>' : "") +
     '<div class="card small ' + (comp.col !== null ? "c" + comp.col : "empty") + '">' + (comp.num || "?") + "</div>" : "";
   const help = dup ? "Il " + dup.n + " " + COL[dup.c] + " è già sul tavolo" : total === 0 && !partial ? "Scegli un numero e un colore" : comp.seq.length ? "Tocca una carta della sequenza per toglierla" : partial ? (comp.col === null ? "Scegli il colore" : "Scegli il numero") : "";
   return top +
-    '<div class="turnline"><span class="who-now">Tocca a <b>' + p.sym + " " + esc(p.name) + '</b></span><span class="form">' + (G.timer ? '<span id="timer" class="timer' + (G.timeUp ? " hurry" : "") + '">' + timerLabel() + "</span>" : "Forma " + G.form) + "</span></div>" +
-    '<div class="compose">' + chips + cur + (help ? '<span class="help">' + help + "</span>" : "") + "</div>" +
+    '<div class="compose">' + chips + cur + (help ? '<span class="help">' + help + "</span>" : "") +
+    (G.timer ? '<span id="timer" class="timer' + (G.timeUp ? " hurry" : "") + '">' + timerLabel() + "</span>" : "") + "</div>" +
     '<div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(d => '<button data-act="d" data-d="' + d + '">' + d + "</button>").join("") + "</div>" +
     '<div class="colors">' + COL.map((nm, i) => '<button class="colbtn c' + i + (comp.col === i ? " sel" : "") + '" data-act="col" data-c="' + i + '" aria-pressed="' + (comp.col === i) + '">' + nm + "</button>").join("") +
     '<button data-act="back" aria-label="Cancella">⌫</button></div>' +
@@ -584,17 +586,20 @@ function scoreTable(withHand, list) {
 function renderGame() {
   const old = document.getElementById("board"), keep = old ? old.scrollTop : 0;
   const cp = G.panel === "play" ? curIdx() : -1;
+  if (G.panel !== "play" && boardOnly) { boardOnly = false; $app.classList.remove("board-only"); }   // a fine mano si mostra sempre la legge
   $app.innerHTML =
     '<header class="bar"><div class="brand" aria-label="Eleusi">' + logoSVG(14) + '</div><div class="status">' + statusText() + '</div>' +
     '<button data-act="rules">Regole</button>' + fsButton() + '<button data-act="quit">' + (quitArmed ? "Conferma" : "Esci") + "</button></header>" +
-    '<div class="scores">' + G.players.map((p, i) => '<span class="chip' + (i === cp ? " now" : "") + '">' + p.sym + " " + esc(p.name) + " <b>" + fmtNum(p.total) + "</b></span>").join("") +
-    '<button class="chipbtn" data-act="scores">Punteggi</button></div>' +
+    '<div class="scores" data-act="scores" title="Punteggi"><button class="chipbtn" data-act="scores">Punteggi</button>' + G.players.map((p, i) => '<span class="chip' + (i === cp ? " now" : "") + '">' + p.sym + " " + esc(p.name) + " <b>" + fmtNum(p.total) + "</b></span>").join("") +
+    "</div>" +
     '<div id="board">' + boardHTML() + '</div><section id="panel">' + panelHTML() + "</section>";
   const b = document.getElementById("board");
   if (G.scroll) {
     b.scrollTop = b.scrollHeight; G.scroll = false;
     const sides = b.querySelectorAll(".side"); const ls = sides[sides.length - 1]; if (ls) ls.scrollLeft = ls.scrollWidth;
   } else b.scrollTop = keep;
+  const now = document.querySelector(".chip.now"), row = document.querySelector(".scores");   // il giocatore di turno resta visibile
+  if (now && row) row.scrollLeft = Math.max(0, now.offsetLeft - row.offsetLeft - (row.clientWidth - now.offsetWidth) / 2);
   saveGame();
 }
 function renderPanel() { const p = document.getElementById("panel"); if (p) p.innerHTML = panelHTML(); saveGame(); }
@@ -666,6 +671,7 @@ function stepper(key, v) {
 }
 function renderSetup() {
   G = null;
+  boardOnly = false; $app.classList.remove("board-only");
   $app.innerHTML = '<main class="setup">' +
     '<h1 class="title">' + logoSVG(14) + "<span>Eleusi</span>" + fsButton() + '</h1><p class="greek">ἡ ζήτησις τῆς ἀληθείας</p>' +
     '<p class="lede">Il computer pensa una legge segreta che dice quali carte si possono calare. Osservando le carte calate, giuste e sbagliate, la si deve scoprire</p>' +
@@ -730,6 +736,7 @@ const RULES_HTML = `
 <p>A ogni mano il computer sceglie una nuova legge segreta. A turno ciascun giocatore cala una carta sola, oppure una sequenza di 2 o 3 carte. Ha 30 secondi per decidere: allo scadere suona un bip di avviso.</p>
 <p>Le carte giuste entrano nella fila, che scende dall’alto verso il basso. Le carte sbagliate si mettono a destra dell’ultima carta della fila. Una sequenza è giusta solo se lo sono tutte le sue carte. Se è sbagliata, le sue carte restano raggruppate in un riquadro bordato di rosso, e il computer non dice quali erano sbagliate.</p>
 <p>Ogni giocatore ha un simbolo (● ▲ ■ ◆ ★ ✚) che compare sulle carte che cala.</p>
+<p>Toccando il tavolo spariscono scritte e tastiera, e lo schermo mostra solo le carte; toccandolo di nuovo la tastiera ricompare.</p>
 <p>Per ogni giocata si ottengono questi punti:</p>
 <table><tr><th>Giocata</th><th>Se giusta</th><th>Se sbagliata</th></tr>
 <tr><td>1 carta</td><td>+1</td><td>0</td></tr><tr><td>sequenza di 2</td><td>+3</td><td>−1</td></tr><tr><td>sequenza di 3</td><td>+6</td><td>−2</td></tr></table>
@@ -777,7 +784,13 @@ function backspace() {
 }
 function addToSeq() { if (!curComplete() || comp.seq.length >= 2) return; comp.seq.push({ n: +comp.num, c: comp.col }); comp.num = ""; comp.col = null; renderPanel(); }
 
+let boardOnly = false;
+function toggleBoardOnly() {
+  boardOnly = !boardOnly;
+  $app.classList.toggle("board-only", boardOnly);
+}
 document.addEventListener("click", e => {
+  if (G && G.panel !== "loading" && e.target.closest("#board") && !e.target.closest("[data-act]")) { toggleBoardOnly(); return; }
   const b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
   const act = b.dataset.act;
   switch (act) {
@@ -832,5 +845,3 @@ if (!loadGame()) renderSetup();
 </script>
 </body>
 </html>
-
-</body></html>
