@@ -1,0 +1,836 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eleusi</title>
+<meta name="description" content="Eleusi: un gioco che simula la scoperta scientifica">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Eleusi">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23FFFFFF%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2253%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2CTimes%2Cserif%22%20font-size%3D%2258%22%20font-weight%3D%22700%22%20fill%3D%22%23000000%22%3E%3F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E4E7EA; --surface:#F4F5F6; --ink:#1B2030; --muted:#5B6272; --line:#C3C8CF;
+  --accent:#8A5A1F; --accent-ink:#FFFFFF;
+  --red:#C53A2F; --blue:#2556B0; --yellow:#E8B923; --yellow-ink:#2B2200;
+  --ok:#2E7D4F; --ko:#B3392E; --start:#1F8A4C;
+  --serif:"GFS Didot", Didot, "Bodoni 72", "Bodoni MT", Georgia, serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12151D; --surface:#1C2029; --ink:#ECE8DF; --muted:#9AA0AC; --line:#363C49;
+    --accent:#D9A24A; --accent-ink:#1A1306; --ok:#62C08A; --ko:#E57368;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12151D; --surface:#1C2029; --ink:#ECE8DF; --muted:#9AA0AC; --line:#363C49;
+  --accent:#D9A24A; --accent-ink:#1A1306; --ok:#62C08A; --ko:#E57368;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{height:100%;margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Alegreya Sans","Gill Sans","Segoe UI",system-ui,sans-serif;font-size:17px;line-height:1.4;
+  -webkit-text-size-adjust:100%}
+button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#app{height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column}
+
+/* --- impostazioni --- */
+.setup{height:100%;overflow-y:auto;padding:28px 20px 40px}
+.title{font-family:var(--serif);font-weight:400;font-size:68px;line-height:1;margin:6px 0 4px;letter-spacing:.01em}
+.greek{font-family:var(--serif);color:var(--accent);font-size:20px;margin:0 0 14px}
+.lede{color:var(--muted);margin:0}
+.setup h2{font-size:16px;font-weight:700;margin:24px 0 8px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;height:44px;font-size:18px}
+[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.names{display:grid;gap:6px;margin-top:10px}
+.name{display:flex;align-items:center;gap:10px}
+.name span{width:20px;text-align:center;font-size:18px}
+.name input{flex:1;min-width:0;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button{width:44px;height:44px;font-size:22px}
+.stepper output{min-width:2ch;text-align:center;font-family:var(--serif);font-size:26px}
+.hint{color:var(--muted);font-size:14px;line-height:1.3;margin:6px 0 0}
+.reveal{border:2px solid var(--accent);border-radius:10px;padding:10px 14px;margin:2px 0 10px;background:var(--bg)}
+.reveal p{margin:0;font-size:15px;color:var(--muted)}
+.reveal .law{margin:4px 0 0;font-size:24px;color:var(--ink)}
+.forms{display:grid;gap:6px}
+.forms button{display:flex;gap:12px;align-items:baseline;text-align:left;padding:10px 12px}
+.forms .num{font-family:var(--serif);font-size:22px;width:1.1em;flex:none}
+.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.setup .primary{width:100%;height:52px;font-size:19px;margin-top:28px}
+.linkbtn{display:block;width:100%;background:none;border:none;color:var(--accent);text-decoration:underline;margin-top:14px;padding:8px}
+
+/* --- partita --- */
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px 4px}
+.brand{line-height:0;flex:none}
+.brand svg{width:32px;height:32px;display:block}
+.title{display:flex;align-items:center;gap:14px}
+.title svg{width:58px;height:58px;flex:none}
+.title .fsbtn{margin-left:auto;align-self:flex-start}
+.fsbtn,.bar .fsbtn{width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.fsbtn svg{width:18px;height:18px}
+.status{flex:1;color:var(--muted);font-size:15px;padding-left:4px}
+.bar button{height:34px;padding:0 12px;font-size:15px}
+.scores{display:flex;flex-wrap:wrap;gap:6px;padding:6px 14px 8px}
+.chip{padding:3px 11px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;font-size:15px}
+.chip b{font-weight:700;margin-left:2px}
+.chip.now{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chipbtn{margin-left:auto;flex:none;height:28px;padding:0 12px;font-size:15px;border-radius:999px}
+.sheet{overflow-x:auto;margin:6px 0 4px}
+.sheet table{width:100%;font-variant-numeric:tabular-nums}
+.sheet th,.sheet td{white-space:nowrap;text-align:right}
+.sheet th:first-child,.sheet td:first-child{text-align:left}
+.sheet .tot{font-weight:700}
+.sheet .live{color:var(--muted)}
+.laws{padding-left:0;list-style:none}
+.laws li{margin:10px 0}
+.laws .law{font-size:19px;margin:2px 0 0}
+#board{flex:1;overflow-y:auto;padding:8px 14px 18px;border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:14px;padding:4px 0}
+.main{position:relative;flex:none}
+.row:not(:last-child) .main::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:8px;margin-left:-1px;background:var(--line)}
+.side{display:flex;align-items:center;gap:6px;overflow-x:auto;min-width:0;flex:1;padding:3px 2px;scrollbar-width:thin}
+.note{color:var(--muted);font-size:14px;white-space:nowrap}
+.group{display:flex;gap:3px;padding:3px;border:2px solid var(--ko);border-radius:9px;flex:none}
+
+.card{--w:50px;width:var(--w);height:calc(var(--w)*1.3);flex:none;border-radius:7px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:calc(var(--w)*.5);line-height:1;color:#fff;position:relative;border:none;padding:0;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.card.c0{background:var(--red)}
+.card.c1{background:var(--blue)}
+.card.c2{background:var(--yellow);color:var(--yellow-ink)}
+.card.small{--w:38px}
+.card.empty{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1.5px var(--line)}
+.card .who{position:absolute;top:3px;left:4px;font-family:"Alegreya Sans",system-ui,sans-serif;font-size:10px;line-height:1}
+.card.small .who{font-size:8px;top:2px;left:3px}
+.card.initial{outline:3px solid var(--start);outline-offset:3px}
+.note.start{color:var(--start);font-weight:700}
+.notice{background:var(--start);color:#fff;border-radius:8px;padding:6px 10px;font-size:15px;margin-bottom:6px}
+.fresh{animation:drop .28s ease-out}
+@keyframes drop{from{transform:translateY(-8px);opacity:0}}
+@media (prefers-reduced-motion: reduce){.fresh{animation:none}}
+
+#panel{background:var(--surface);border-top:1px solid var(--line);padding:10px 14px 12px;max-height:62%;overflow-y:auto}
+.last{font-size:15px;min-height:21px;margin-bottom:2px}
+.last.ok{color:var(--ok)} .last.ko{color:var(--ko)} .muted{color:var(--muted)}
+.turnline{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.turnline .who-now{font-size:19px}
+.turnline .form{color:var(--muted);font-size:14px;white-space:nowrap}
+.timer{font-family:var(--serif);font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.timer.hurry{color:var(--ko)}
+.compose{display:flex;align-items:center;gap:6px;min-height:54px;margin-bottom:8px}
+.compose .plus{color:var(--muted)}
+.compose .help{color:var(--muted);font-size:14px;margin-left:6px;line-height:1.2}
+.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:6px}
+.keys button,.colors button{height:44px;font-size:20px}
+.colors{display:grid;grid-template-columns:1fr 1fr 1fr .8fr;gap:6px;margin-bottom:8px}
+.colors .colbtn{font-size:16px;font-weight:500;color:#fff;border:none}
+.colbtn.c0{background:var(--red)} .colbtn.c1{background:var(--blue)} .colbtn.c2{background:var(--yellow);color:var(--yellow-ink)}
+.colbtn.sel{outline:3px solid var(--ink);outline-offset:2px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.actions button{height:48px;font-size:16px}
+.actions .primary{font-size:17px}
+
+.law{font-family:var(--serif);font-size:22px;line-height:1.35;margin:4px 0 12px}
+.law b{font-family:"Alegreya Sans",system-ui,sans-serif;font-weight:700;font-size:18px}
+table.score{width:100%;border-collapse:collapse;margin-bottom:12px;font-size:16px}
+.score td{padding:5px 0;border-bottom:1px solid var(--line)}
+.score td.n{text-align:right;width:4.5em;font-variant-numeric:tabular-nums}
+.score th{text-align:right;font-weight:400;color:var(--muted);font-size:13px;padding-bottom:4px}
+.score th:first-child{text-align:left}
+.full{width:100%;height:50px;font-size:17px}
+.full+.full{margin-top:6px}
+.loading{padding:24px 0;text-align:center;color:var(--muted);font-family:var(--serif);font-size:20px}
+
+/* --- regole --- */
+.overlay{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;
+  padding:calc(env(safe-area-inset-top,0px) + 14px) 20px calc(env(safe-area-inset-bottom,0px) + 32px)}
+.overlay .inner{max-width:560px;margin:0 auto}
+.overlay .top{display:flex;justify-content:flex-end}
+.overlay .top button{height:38px;padding:0 14px}
+.overlay h1{font-family:var(--serif);font-weight:400;font-size:34px;margin:10px 0 10px}
+.overlay h1+p{margin-top:0}
+.overlay h2{font-size:17px;margin:22px 0 6px}
+.overlay p,.overlay li{max-width:62ch}
+.overlay ul,.overlay ol{padding-left:22px;margin:6px 0}
+.overlay li{margin:3px 0}
+.overlay .ex{color:var(--muted)}
+.overlay table{border-collapse:collapse;margin:8px 0}
+.overlay td,.overlay th{padding:4px 14px 4px 0;border-bottom:1px solid var(--line);text-align:left}
+.overlay hr{border:none;border-top:1px solid var(--line);margin:30px 0 8px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+"use strict";
+/* ---------- costanti ---------- */
+const COL = ["rosso", "blu", "giallo"];
+const SYM = ["●", "▲", "■", "◆", "★", "✚"];
+const FORMS = {
+  1: "Una proprietà di X da sola",
+  2: "Una relazione con P o PP",
+  3: "Due regole unite da E oppure da O",
+  4: "Due regole, semplici o composte, che si alternano",
+  misto: "Misto: a ogni mano il computer sceglie a caso fra i livelli 3 e 4"
+};
+const PTS = { 1: [1, 0], 2: [3, -1], 3: [6, -2] };   // [se giusta, se sbagliata]
+const MINV = 3;                                       // carte giuste minime garantite
+const ALL = []; for (let n = 1; n <= 99; n++) for (let c = 0; c < 3; c++) ALL.push({ n, c });
+
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+const fmtPts = p => p > 0 ? "+" + p : (p < 0 ? "−" + (-p) : "0");
+const fmtNum = p => p < 0 ? "−" + (-p) : String(p);
+
+/* ---------- leggi di natura ---------- */
+/* X = carta calata, P = ultima carta della fila, PP = penultima, N = numero fisso scelto dal computer */
+const key = c => (c.n - 1) * 3 + c.c;                 // posizione della carta in ALL
+const termVal = (t, s) => t.t === "N" ? t.v : t.t === "P" ? s.p : s.pp;
+const termText = t => t.t === "N" ? String(t.v) : t.t;
+function evalAtom(a, card, s) {
+  const n = card.n;
+  switch (a.a) {
+    case "any": return true;
+    case "eq": { const hit = n === termVal(a.term, s); return a.neg ? !hit : hit; }
+    case "cmp": { const v = termVal(a.term, s); return a.gt ? n > v : n < v; }
+    case "between": { const v1 = termVal(a.t1, s), v2 = termVal(a.t2, s);
+      const inside = n >= Math.min(v1, v2) && n <= Math.max(v1, v2); return a.neg ? !inside : inside; }
+    case "succ": { const hit = n === (a.ref === "P" ? s.p : s.pp) + a.dir; return a.neg ? !hit : hit; }
+    case "parity": return (n % 2 === 0) === a.even;
+    case "digit": { const hit = String(n).includes(String(a.d)); return a.neg ? !hit : hit; }
+    case "colorIs": return a.neg ? card.c !== a.c : card.c === a.c;
+    case "colorRel": { const ref = a.ref === "P" ? s.pc : s.ppc; return a.same ? card.c === ref : card.c !== ref; }
+  }
+}
+function atomText(a) {
+  switch (a.a) {
+    case "any": return "X è una carta qualsiasi";
+    case "eq": return "X è " + (a.neg ? "diverso da " : "uguale a ") + termText(a.term);
+    case "cmp": return "X è " + (a.gt ? "maggiore" : "minore") + " di " + termText(a.term);
+    case "between": return "X " + (a.neg ? "non è compreso" : "è compreso") + " fra " + termText(a.t1) + " e " + termText(a.t2);
+    case "succ": return "X " + (a.neg ? "non è" : "è") + " il " + (a.dir > 0 ? "successivo" : "precedente") + " di " + a.ref;
+    case "parity": return "X è " + (a.even ? "pari" : "dispari");
+    case "digit": return "X " + (a.neg ? "non contiene" : "contiene") + " la cifra " + a.d;
+    case "colorIs": return "X " + (a.neg ? "non è " : "è ") + COL[a.c];
+    case "colorRel": return a.same ? "X ha lo stesso colore di " + a.ref : "X ha un colore diverso da " + a.ref;
+  }
+}
+const kindOf = a => ({ eq: "num", cmp: "num", between: "num", succ: "num", colorIs: "color", colorRel: "color" }[a.a] || a.a);
+
+/* Una "clausola" è una regola semplice {kind:"single", atoms:[a]} o composta {kind:"combo", op:"E"|"O", atoms:[a,b]}.
+   Una legge è una clausola, oppure un'alternanza {kind:"alt", parts:[clausola, clausola]}. */
+function evalClause(cl, c, s) {
+  if (cl.kind === "combo") return cl.op === "E" ? evalAtom(cl.atoms[0], c, s) && evalAtom(cl.atoms[1], c, s) : evalAtom(cl.atoms[0], c, s) || evalAtom(cl.atoms[1], c, s);
+  return evalAtom(cl.atoms[0], c, s);
+}
+const clauseAt = (rule, phase) => rule.kind === "alt" ? rule.parts[phase % 2] : rule;
+function predOf(rule, phase) { const cl = clauseAt(rule, phase); return (c, s) => evalClause(cl, c, s); }
+function clauseHTML(cl) {
+  const t = cl.atoms.map(a => esc(atomText(a)));
+  return cl.kind === "combo" ? t[0] + " <b>" + cl.op + "</b> " + t[1] : t[0];
+}
+function ruleHTML(rule) {
+  if (rule.kind === "alt") return "1) " + clauseHTML(rule.parts[0]) + ";<br>2) " + clauseHTML(rule.parts[1]);
+  return clauseHTML(rule);
+}
+
+/* ---------- il demiurgo genera la legge ---------- */
+const PorPP = () => Math.random() < .5 ? "P" : "PP";
+const coin = p => Math.random() < p;
+function genAtom1() {            // proprietà di X da sola (con N)
+  switch (R(0, 5)) {
+    case 0: return { a: "parity", even: coin(.5) };
+    case 1: { const gt = coin(.5); return { a: "cmp", gt, term: { t: "N", v: gt ? R(35, 85) : R(15, 65) } }; }
+    case 2: { const lo = R(5, 60); return { a: "between", neg: coin(.35), t1: { t: "N", v: lo }, t2: { t: "N", v: Math.min(95, lo + R(15, 40)) } }; }
+    case 3: return { a: "eq", neg: coin(.5), term: { t: "N", v: R(1, 99) } };
+    case 4: return { a: "digit", neg: coin(.4), d: R(1, 9) };
+    default: return { a: "colorIs", neg: coin(.3), c: R(0, 2) };
+  }
+}
+function genAtom2(alone) {       // relazione con P o PP
+  /* Da sole, «maggiore/minore di P» e «compreso fra P e …» si bloccano sempre dopo poche carte
+     (i numeri finiscono a 99 e le carte non si ripetono): da sole compaiono di rado,
+     e il controllo le scarta; restano nelle leggi con E/O e nelle alternanze. */
+  if (alone && coin(.8)) return coin(.5) ? { a: "colorRel", same: coin(.5), ref: PorPP() }
+    : { a: "between", neg: true, t1: { t: PorPP() }, t2: coin(.25) ? { t: "PP" } : { t: "N", v: R(10, 90) } };
+  switch (R(0, 4)) {
+    case 0: return { a: "cmp", gt: coin(.5), term: { t: PorPP() } };
+    case 1: { const pr = pick([[{ t: "P" }, { t: "PP" }], [{ t: "P" }, { t: "N", v: R(10, 90) }], [{ t: "PP" }, { t: "N", v: R(10, 90) }]]);
+      return { a: "between", neg: coin(.3), t1: pr[0], t2: pr[1] }; }
+    case 2: return { a: "succ", dir: coin(.5) ? 1 : -1, ref: PorPP(), neg: coin(.2) };
+    case 3: return { a: "eq", neg: coin(.3), term: { t: PorPP() } };
+    default: return { a: "colorRel", same: coin(.5), ref: PorPP() };
+  }
+}
+function genCombo() {
+  const g = () => coin(.5) ? genAtom1() : genAtom2();
+  for (;;) { const a = g(), b = g(); if (kindOf(a) !== kindOf(b)) return { kind: "combo", op: coin(.5) ? "E" : "O", atoms: [a, b] }; }
+}
+function genRule(form) {
+  if (form === 1) return { kind: "single", atoms: [genAtom1()] };
+  if (form === 2) return { kind: "single", atoms: [genAtom2(true)] };
+  if (form === 3) return genCombo();
+  /* livello 4: si alternano due regole, ciascuna semplice o composta con E/O */
+  const part = () => coin(.5) ? genCombo() : { kind: "single", atoms: [coin(.5) ? genAtom1() : genAtom2()] };
+  for (;;) { const a = part(), b = part(); if (clauseHTML(a) !== clauseHTML(b)) return { kind: "alt", parts: [a, b] }; }
+}
+const nextState = (s, c) => ({ pp: s.p, ppc: s.pc, p: c.n, pc: c.c });
+const stateFromCards = (a, b) => ({ pp: a.n, ppc: a.c, p: b.n, pc: b.c });
+const validCards = (rule, phase, s, used) => ALL.filter((c, j) => !used[j] && predOf(rule, phase)(c, s));
+
+/* Le due carte iniziali rispettano la legge: il computer immagina due carte di partenza segrete,
+   calcola due carte che le seguono rispettando la legge e mostra solo queste.
+   Nell'alternanza seguono la 1ª e la 2ª semiregola, quindi dopo di esse si riparte dalla 1ª. */
+function genInit(rule, used) {
+  for (let t = 0; t < 300; t++) {
+    const u = used.slice(); let s = { p: R(1, 99), pc: R(0, 2), pp: R(1, 99), ppc: R(0, 2) };
+    const out = [];
+    for (let ph = 0; ph < 2; ph++) {
+      const v = validCards(rule, ph, s, u); if (v.length < MINV) break;
+      const c = pick(v); out.push(c); u[key(c)] = 1; s = nextState(s, c);
+    }
+    if (out.length === 2 && validCards(rule, 2, s, u).length >= MINV) return out;
+  }
+  return null;
+}
+
+/* Simula molte partite, anche con giocatori che calano sempre i numeri più bassi o più alti,
+   senza mai ripetere una carta. Scarta le leggi che si bloccano entro 30 carte giuste
+   (14 per chi gioca sempre agli estremi), quelle che accettano troppe o troppo poche carte,
+   e le combinazioni E/O in cui una delle due proprietà non conta quasi mai. */
+/* Percentuale media di carte giuste ammessa (per ogni semiregola, nell'alternanza):
+   ai livelli 3 e 4 circa una carta su quattro, perché il gioco resti interessante anche giocando prudenti */
+const ACCEPT = { 1: [.10, .55], 2: [.10, .55], 3: [.10, .35], 4: [.10, .35] };
+function simulate(rule, init, lim = [.10, .55]) {
+  const nsem = rule.kind === "alt" ? 2 : 1;
+  const sum = [0, 0], cnt = [0, 0], dd = [[0, 0, 0], [0, 0, 0]];
+  const used = new Uint8Array(ALL.length);
+  for (let k = 0; k < 80; k++) {
+    used.fill(0); used[key(init[0])] = 1; used[key(init[1])] = 1;
+    let s = stateFromCards(init[0], init[1]), ph = 2; const strat = k % 4;
+    const len = strat < 2 ? 30 : 14;
+    for (let m = 0; m < len; m++) {
+      const i = ph % nsem, cl = clauseAt(rule, ph), combo = cl.kind === "combo", v = [];
+      for (let j = 0; j < ALL.length; j++) {
+        if (used[j]) continue;
+        const c = ALL[j], r = evalClause(cl, c, s); if (r) v.push(c);
+        if (combo) { const d = dd[i]; if (r !== evalAtom(cl.atoms[0], c, s)) d[0]++; if (r !== evalAtom(cl.atoms[1], c, s)) d[1]++; d[2]++; }
+      }
+      if (v.length < MINV) return null;
+      sum[i] += v.length / ALL.length; cnt[i]++;
+      const w = Math.min(4, v.length);
+      const c = strat === 2 ? v[R(0, w - 1)] : strat === 3 ? v[v.length - 1 - R(0, w - 1)] : pick(v);
+      used[key(c)] = 1; s = nextState(s, c); ph++;
+    }
+  }
+  for (let i = 0; i < nsem; i++) {
+    const r = sum[i] / cnt[i]; if (r < lim[0] || r > lim[1]) return null;
+    const d = dd[i]; if (d[2] && (d[0] / d[2] < .03 || d[1] / d[2] < .03)) return null;   // una delle due proprietà non conta quasi mai
+  }
+  return true;
+}
+/* Test dell'imitatore: un giocatore che non cerca di capire la legge, ma cala sempre una carta
+   simile a una già giusta (stesso colore, stessa parità, numero più vicino).
+   Se indovina troppo spesso, la legge è troppo facile da sfruttare senza capirla. */
+function imitation(rule, init, runs = 10) {
+  let ok = 0, tries = 0;
+  for (let k = 0; k < runs; k++) {
+    const used = new Uint8Array(ALL.length), fila = [...init]; init.forEach(c => used[key(c)] = 1);
+    let s = stateFromCards(init[0], init[1]), ph = 2;
+    for (let m = 0; m < 24; m++) {
+      const src = coin(.5) ? fila[fila.length - 1] : pick(fila);
+      let best = null, bd = 1e9;
+      for (let j = 0; j < ALL.length; j++) {
+        const c = ALL[j]; if (used[j] || c.c !== src.c || (c.n - src.n) % 2) continue;
+        const d = Math.abs(c.n - src.n); if (d < bd) { bd = d; best = c; }
+      }
+      if (!best) break;
+      tries++; used[key(best)] = 1;
+      if (predOf(rule, ph)(best, s)) { ok++; fila.push(best); s = nextState(s, best); ph++; }
+    }
+  }
+  return tries ? ok / tries : 0;
+}
+const MAX_IMIT = .35;
+async function generate(form) {
+  const none = new Uint8Array(ALL.length);
+  for (let i = 0; i < 3000; i++) {
+    if (i % 8 === 0) await new Promise(r => setTimeout(r, 0));
+    const rule = genRule(form), init = genInit(rule, none);
+    if (!init || !simulate(rule, init, ACCEPT[form])) continue;
+    if (form >= 3 && imitation(rule, init) > MAX_IMIT) continue;
+    return { rule, init };
+  }
+  const rule = { kind: "single", atoms: [{ a: "parity", even: true }] };
+  return { rule, init: genInit(rule, none) };
+}
+
+/* ---------- impostazioni ---------- */
+let S = { n: 2, names: ["Giocatore 1", "Giocatore 2", "Giocatore 3", "Giocatore 4", "Giocatore 5", "Giocatore 6"], hands: 2, cards: 24, timer: true, level: 1, v: 2 };
+try { const saved = JSON.parse(localStorage.getItem("eleusi-setup") || "null"); if (saved && saved.names) { delete saved.rounds; if (!saved.v) delete saved.cards; S = { ...S, ...saved, v: 2 }; } } catch (e) {}
+function saveSetup() { try { localStorage.setItem("eleusi-setup", JSON.stringify(S)); } catch (e) {} }
+
+/* ---------- stato di gioco ---------- */
+const TURN_SECS = 30;
+let G = null, comp = { seq: [], num: "", col: null }, quitArmed = false, quitTimer = null;
+const $app = document.getElementById("app");
+const curIdx = () => (G.startIdx + G.turn) % G.players.length;
+const stateOf = main => { const a = main[main.length - 1].card, b = main[main.length - 2].card; return { p: a.n, pc: a.c, pp: b.n, ppc: b.c }; };
+const curComplete = () => comp.num !== "" && comp.col !== null;
+function resetComp() { comp = { seq: [], num: "", col: null }; }
+
+function startGame() {
+  G = {
+    players: S.names.slice(0, S.n).map((nm, i) => ({ name: nm.trim() || "Giocatore " + (i + 1), sym: SYM[i], total: 0, hand: 0 })),
+    history: [], nHands: S.hands, nCards: S.cards, timer: S.timer, level: S.level, hand: 1
+  };
+  startHand();
+}
+async function startHand() {
+  stopTimer();
+  G.panel = "loading"; G.main = []; renderGame();
+  const form = G.level === "misto" ? pick([3, 4]) : G.level;
+  const { rule, init } = await generate(form);
+  const used = new Uint8Array(ALL.length); used[key(init[0])] = 1; used[key(init[1])] = 1;
+  Object.assign(G, {
+    rule, form, used, phase: 2, round: 1, turn: 0, played: 0, lastRound: false, restarts: 0, notice: null, last: null, fresh: null,
+    startIdx: (G.hand - 1) % G.players.length,
+    main: [{ card: init[0], initial: true, first: true, side: [] }, { card: init[1], initial: true, side: [] }],
+    panel: "play", scroll: true
+  });
+  G.players.forEach(p => p.hand = 0);
+  resetComp(); renderGame(); startTimer();
+}
+function doPlay() {
+  const cards = [...comp.seq]; if (curComplete()) cards.push({ n: +comp.num, c: comp.col });
+  if (!cards.length || cards.length > 3) return;
+  const pl = curIdx(), P = G.players[pl];
+  const dup = dupCard(cards);
+  if (dup) { G.last = { ok: false, text: "La carta " + dup.n + " " + COL[dup.c] + " è già sul tavolo: scegline un’altra." }; renderPanel(); return; }
+  cards.forEach(c => G.used[key(c)] = 1);
+  let s = stateOf(G.main), ph = G.phase, ok = true;
+  for (const c of cards) { if (!predOf(G.rule, ph)(c, s)) { ok = false; break; } s = nextState(s, c); ph++; }
+  const pts = PTS[cards.length][ok ? 0 : 1];
+  if (ok) {
+    const from = G.main.length;
+    cards.forEach(c => G.main.push({ card: c, player: pl, side: [] }));
+    G.phase += cards.length; G.fresh = { main: from };
+  } else {
+    const row = G.main[G.main.length - 1]; row.side.push({ cards, player: pl });
+    G.fresh = { row: G.main.length - 1, g: row.side.length - 1 };
+  }
+  P.hand += pts; P.total += pts; G.played += cards.length;
+  const what = cards.length > 1 ? "sequenza di " + cards.length + " carte " : "carta ";
+  G.last = { ok, text: (ok ? "✓ " : "✗ ") + P.sym + " " + esc(P.name) + ": " + what + (ok ? "giusta" : "sbagliata") + ", " + fmtPts(pts) };
+  endTurn();
+}
+/* Passa al giocatore successivo; controlla la fine della mano e le ripartenze */
+function endTurn() {
+  resetComp(); G.notice = null;
+  G.turn++; const roundDone = G.turn >= G.players.length;
+  if (roundDone) { G.turn = 0; G.round++; }
+  if (G.played >= G.nCards && roundDone) {
+    stopTimer(); G.panel = "reveal"; G.scroll = true;
+    G.history.push({ rule: ruleHTML(G.rule), starter: G.startIdx, pts: G.players.map(p => p.hand) });
+    renderGame(); return;
+  }
+  if (G.played >= G.nCards && !G.lastRound) {
+    G.lastRound = true;
+    G.notice = "Sono state calate " + G.played + " carte: questo è l’ultimo giro.";
+  }
+  if (!validCards(G.rule, G.phase, stateOf(G.main), G.used).length) restartRow();
+  G.scroll = true; renderGame(); startTimer();
+}
+/* Nessuna carta libera rispetta più la legge: due nuove carte iniziali giuste e si riparte da lì */
+function restartRow() {
+  const init = genInit(G.rule, G.used);
+  if (!init) { G.played = Math.max(G.played, G.nCards); G.lastRound = true; G.notice = "Le carte che rispettano la legge sono finite: questo è l’ultimo giro."; return; }
+  G.used[key(init[0])] = 1; G.used[key(init[1])] = 1;
+  G.main.push({ card: init[0], initial: true, first: true, side: [] }, { card: init[1], initial: true, side: [] });
+  G.phase = 2; G.restarts++;
+  G.notice = (G.notice ? G.notice + " " : "") + "Nessuna carta poteva più rispettare la legge: il computer ha messo due nuove carte iniziali, si riparte da lì.";
+}
+function dupCard(cards) {
+  const seen = new Set();
+  for (const c of cards) { const k = key(c); if (G.used[k] || seen.has(k)) return c; seen.add(k); }
+  return null;
+}
+
+/* ---------- tempo per giocata ---------- */
+let tState = { deadline: 0, iv: null, left: null }, audio = null;
+function initAudio() { try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === "suspended") audio.resume(); } catch (e) { audio = null; } }
+function beep() {
+  if (!audio) return;
+  try {
+    const t = audio.currentTime;
+    [0, .3].forEach(d => {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = 880; o.type = "square"; g.gain.setValueAtTime(.12, t + d); g.gain.exponentialRampToValueAtTime(.001, t + d + .22);
+      o.connect(g).connect(audio.destination); o.start(t + d); o.stop(t + d + .25);
+    });
+  } catch (e) {}
+  if (navigator.vibrate) try { navigator.vibrate([150, 80, 150]); } catch (e) {}
+}
+function startTimer(secs) {
+  stopTimer(); if (!G || !G.timer || G.panel !== "play") return;
+  if (secs == null) G.timeUp = false;
+  tState.deadline = Date.now() + (secs != null ? secs : TURN_SECS) * 1000;
+  tState.iv = setInterval(tick, 200); tick();
+}
+function stopTimer() { if (tState.iv) clearInterval(tState.iv); tState.iv = null; }
+function pauseTimer() { if (tState.iv) { tState.left = Math.max(0, (tState.deadline - Date.now()) / 1000); stopTimer(); } }
+function resumeTimer() { if (tState.left != null && G && G.panel === "play") startTimer(tState.left); tState.left = null; }
+function tick() {
+  const left = Math.ceil((tState.deadline - Date.now()) / 1000), el = document.getElementById("timer");
+  if (el) { el.textContent = timerLabel(); el.classList.toggle("hurry", left <= 5); }
+  if (left <= 0) { stopTimer(); beep(); timeOut(); }
+}
+/* Allo scadere suona solo un avviso: il giocatore può ancora calare */
+function timeOut() {
+  G.timeUp = true;
+  const el = document.getElementById("timer"); if (el) { el.textContent = timerLabel(); el.classList.add("hurry"); }
+}
+function timerLabel() {
+  return G.timeUp ? "tempo scaduto" : Math.max(0, Math.ceil((tState.deadline - Date.now()) / 1000)) + " s";
+}
+
+/* ---------- disegno ---------- */
+function cardHTML(c, o = {}) {
+  const who = o.player != null ? '<span class="who" aria-hidden="true">' + G.players[o.player].sym + "</span>" : "";
+  return '<div class="card c' + c.c + (o.cls ? " " + o.cls : "") + '" role="img" aria-label="' + c.n + " " + COL[c.c] + '">' + who + c.n + "</div>";
+}
+function boardHTML() {
+  if (!G.main.length) return "";
+  return G.main.map((r, i) => {
+    const fr = G.fresh && G.fresh.main != null && i >= G.fresh.main ? " fresh" : "";
+    const side = r.side.map((g, gi) => {
+      const f = G.fresh && G.fresh.row === i && G.fresh.g === gi ? " fresh" : "";
+      if (g.cards.length > 1) return '<div class="group' + f + '" aria-label="sequenza sbagliata">' + g.cards.map(c => cardHTML(c, { player: g.player, cls: "small" })).join("") + "</div>";
+      return cardHTML(g.cards[0], { player: g.player, cls: "small" + f });
+    }).join("");
+    return '<div class="row"><div class="main">' + cardHTML(r.card, { player: r.initial ? null : r.player, cls: (r.initial ? "initial" : "") + fr }) +
+      '</div><div class="side">' + (r.first ? '<span class="note start">' + (i === 0 ? "carte iniziali" : "nuove carte iniziali") + "</span>" : "") + side + "</div></div>";
+  }).join("");
+}
+function statusText() {
+  if (G.panel === "final") return "Partita conclusa";
+  if (G.panel === "reveal") return "Mano " + G.hand + " di " + G.nHands + " conclusa";
+  if (G.panel === "loading") return "Mano " + G.hand + " di " + G.nHands;
+  return "Mano " + G.hand + "/" + G.nHands + ", carte " + Math.min(G.played, G.nCards) + "/" + G.nCards + (G.lastRound ? ", ultimo giro" : "");
+}
+function panelHTML() {
+  if (G.panel === "loading") return '<div class="loading">Il demiurgo sta pensando la legge…</div>';
+  if (G.panel === "reveal") {
+    const lastHand = G.hand >= G.nHands;
+    return '<div class="reveal" role="status"><p>Mano ' + G.hand + " finita. La legge segreta era:</p>" +
+      '<p class="law">' + ruleHTML(G.rule) + "</p></div>" +
+      (G.last ? '<div class="last ' + (G.last.ok ? "ok" : "ko") + '">' + G.last.text + "</div>" : "") + scoreTable(true) +
+      '<button class="full primary" data-act="next">' + (lastHand ? "Vedi la classifica" : "Mano successiva") + "</button>";
+  }
+  if (G.panel === "final") {
+    const ps = [...G.players].sort((a, b) => b.total - a.total), top = ps[0].total;
+    const win = ps.filter(p => p.total === top);
+    const head = G.players.length === 1 ? "Punteggio finale: " + fmtNum(top) :
+      win.length > 1 ? "Pareggio fra " + win.map(p => p.sym + " " + esc(p.name)).join(" e ") : "Vince " + win[0].sym + " " + esc(win[0].name);
+    return '<p class="law" style="margin-top:6px">' + head + "</p>" + scoreTable(false, ps) +
+      '<button class="full" data-act="scores">Punteggi mano per mano</button><button class="full primary" data-act="replay">Gioca ancora</button><button class="full" data-act="setup">Cambia impostazioni</button>';
+  }
+  // play
+  const p = G.players[curIdx()];
+  const total = comp.seq.length + (curComplete() ? 1 : 0);
+  const partial = (comp.num !== "" || comp.col !== null) && !curComplete();
+  const curCard = curComplete() ? { n: +comp.num, c: comp.col } : null;
+  const dup = dupCard(curCard ? [...comp.seq, curCard] : comp.seq);
+  const canAdd = curComplete() && comp.seq.length < 2 && !dup, canPlay = total > 0 && !partial && !dup;
+  const top = (G.notice ? '<div class="notice" role="status">' + G.notice + "</div>" : "") + (G.last ? '<div class="last ' + (G.last.ok ? "ok" : "ko") + '">' + G.last.text + "</div>"
+    : '<div class="last muted">Nuova legge segreta. Le due carte iniziali, bordate di verde, la rispettano già.</div>');
+  const chips = comp.seq.map((c, i) => '<button class="card small c' + c.c + '" data-act="unseq" data-i="' + i + '" aria-label="Togli ' + c.n + " " + COL[c.c] + '">' + c.n + "</button>").join('<span class="plus">+</span>');
+  const cur = comp.seq.length < 3 ? (comp.seq.length ? '<span class="plus">+</span>' : "") +
+    '<div class="card small ' + (comp.col !== null ? "c" + comp.col : "empty") + '">' + (comp.num || "?") + "</div>" : "";
+  const help = dup ? "Il " + dup.n + " " + COL[dup.c] + " è già sul tavolo" : total === 0 && !partial ? "Scegli un numero e un colore" : comp.seq.length ? "Tocca una carta della sequenza per toglierla" : partial ? (comp.col === null ? "Scegli il colore" : "Scegli il numero") : "";
+  return top +
+    '<div class="turnline"><span class="who-now">Tocca a <b>' + p.sym + " " + esc(p.name) + '</b></span><span class="form">' + (G.timer ? '<span id="timer" class="timer' + (G.timeUp ? " hurry" : "") + '">' + timerLabel() + "</span>" : "Forma " + G.form) + "</span></div>" +
+    '<div class="compose">' + chips + cur + (help ? '<span class="help">' + help + "</span>" : "") + "</div>" +
+    '<div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(d => '<button data-act="d" data-d="' + d + '">' + d + "</button>").join("") + "</div>" +
+    '<div class="colors">' + COL.map((nm, i) => '<button class="colbtn c' + i + (comp.col === i ? " sel" : "") + '" data-act="col" data-c="' + i + '" aria-pressed="' + (comp.col === i) + '">' + nm + "</button>").join("") +
+    '<button data-act="back" aria-label="Cancella">⌫</button></div>' +
+    '<div class="actions"><button data-act="add"' + (canAdd ? "" : " disabled") + ">Aggiungi alla sequenza</button>" +
+    '<button class="primary" data-act="play"' + (canPlay ? "" : " disabled") + ">" + (total > 1 ? "Cala " + total + " carte" : "Cala la carta") + "</button></div>";
+}
+function scoreTable(withHand, list) {
+  const ps = list || G.players;
+  return '<table class="score"><tr><th></th>' + (withHand ? "<th>mano</th>" : "") + "<th>totale</th></tr>" +
+    ps.map(p => "<tr><td>" + p.sym + " " + esc(p.name) + "</td>" + (withHand ? '<td class="n">' + fmtPts(p.hand) + "</td>" : "") + '<td class="n">' + fmtNum(p.total) + "</td></tr>").join("") + "</table>";
+}
+function renderGame() {
+  const old = document.getElementById("board"), keep = old ? old.scrollTop : 0;
+  const cp = G.panel === "play" ? curIdx() : -1;
+  $app.innerHTML =
+    '<header class="bar"><div class="brand" aria-label="Eleusi">' + logoSVG(14) + '</div><div class="status">' + statusText() + '</div>' +
+    '<button data-act="rules">Regole</button>' + fsButton() + '<button data-act="quit">' + (quitArmed ? "Conferma" : "Esci") + "</button></header>" +
+    '<div class="scores">' + G.players.map((p, i) => '<span class="chip' + (i === cp ? " now" : "") + '">' + p.sym + " " + esc(p.name) + " <b>" + fmtNum(p.total) + "</b></span>").join("") +
+    '<button class="chipbtn" data-act="scores">Punteggi</button></div>' +
+    '<div id="board">' + boardHTML() + '</div><section id="panel">' + panelHTML() + "</section>";
+  const b = document.getElementById("board");
+  if (G.scroll) {
+    b.scrollTop = b.scrollHeight; G.scroll = false;
+    const sides = b.querySelectorAll(".side"); const ls = sides[sides.length - 1]; if (ls) ls.scrollLeft = ls.scrollWidth;
+  } else b.scrollTop = keep;
+  saveGame();
+}
+function renderPanel() { const p = document.getElementById("panel"); if (p) p.innerHTML = panelHTML(); saveGame(); }
+
+/* ---------- partita salvata: sopravvive a telefonate, schermo spento, ricarica ---------- */
+const SAVE_KEY = "eleusi-partita";
+function saveGame() {
+  if (!G || G.panel === "loading") return;
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ G: { ...G, used: Array.from(G.used) }, comp })); } catch (e) {}
+}
+function clearGame() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+function loadGame() {
+  try {
+    const d = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
+    if (!d || !d.G || !d.G.players) return false;
+    G = d.G; G.used = Uint8Array.from(G.used); G.fresh = null; G.scroll = true;
+    comp = d.comp || { seq: [], num: "", col: null };
+    renderGame(); startTimer(); return true;
+  } catch (e) { clearGame(); return false; }
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { pauseTimer(); saveGame(); }
+  else if (!document.getElementById("ov")) resumeTimer();
+});
+window.addEventListener("pagehide", saveGame);
+
+/* ---------- tutto schermo ---------- */
+const fsAvail = () => { const e = document.documentElement;
+  return !!(e.requestFullscreen || e.webkitRequestFullscreen) && document.fullscreenEnabled !== false &&
+    !(window.matchMedia && matchMedia("(display-mode: standalone)").matches) && !navigator.standalone; };
+const isFS = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+function toggleFS() {
+  try {
+    if (isFS()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else { const e = document.documentElement; const r = (e.requestFullscreen || e.webkitRequestFullscreen).call(e); if (r && r.catch) r.catch(() => {}); }
+  } catch (e) {}
+}
+function fsButton() {
+  if (!fsAvail()) return "";
+  const on = isFS();
+  const path = on ? "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" : "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5";
+  return '<button class="fsbtn" data-act="fs" aria-label="' + (on ? "Esci da tutto schermo" : "Tutto schermo") + '" title="' + (on ? "Esci da tutto schermo" : "Tutto schermo") +
+    '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + path + '"/></svg></button>';
+}
+function refreshFS() { document.querySelectorAll(".fsbtn").forEach(b => b.outerHTML = fsButton()); }
+document.addEventListener("fullscreenchange", refreshFS);
+document.addEventListener("webkitfullscreenchange", refreshFS);
+
+/* ---------- logo e icona per la schermata Home (disegnati qui, senza file immagine) ---------- */
+function logoSVG(r) {
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="__R__" fill="#FFFFFF"/><text x="32" y="53" text-anchor="middle" font-family="Georgia,Times,serif" font-size="58" font-weight="700" fill="#000000">?</text></svg>'.replace("__R__", r);
+}
+function installIcons() {
+  try {
+    const img = new Image();
+    img.onload = () => [[180, "apple-touch-icon"], [192, "icon"], [512, "icon"]].forEach(([sz, rel]) => {
+      const c = document.createElement("canvas"); c.width = c.height = sz;
+      c.getContext("2d").drawImage(img, 0, 0, sz, sz);
+      const l = document.createElement("link"); l.rel = rel; l.sizes = sz + "x" + sz; l.type = "image/png"; l.href = c.toDataURL("image/png");
+      document.head.appendChild(l);
+    });
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(logoSVG(0));   // angoli squadrati: li arrotonda il telefono
+  } catch (e) {}
+}
+
+function stepper(key, v) {
+  return '<div class="stepper"><button data-act="step" data-k="' + key + '" data-d="-1" aria-label="Meno">−</button><output>' + v +
+    '</output><button data-act="step" data-k="' + key + '" data-d="1" aria-label="Più">+</button></div>';
+}
+function renderSetup() {
+  G = null;
+  $app.innerHTML = '<main class="setup">' +
+    '<h1 class="title">' + logoSVG(14) + "<span>Eleusi</span>" + fsButton() + '</h1><p class="greek">ἡ ζήτησις τῆς ἀληθείας</p>' +
+    '<p class="lede">Il computer pensa una legge segreta che dice quali carte si possono calare. Osservando le carte calate, giuste e sbagliate, la si deve scoprire</p>' +
+    "<h2>Giocatori</h2>" +
+    '<div class="seg">' + [1, 2, 3, 4, 5, 6].map(v => '<button data-act="n" data-v="' + v + '" aria-pressed="' + (S.n === v) + '">' + v + "</button>").join("") + "</div>" +
+    '<div class="names">' + Array.from({ length: S.n }, (_, i) => '<label class="name"><span>' + SYM[i] + '</span><input data-name="' + i + '" value="' + esc(S.names[i]) + '" maxlength="14" aria-label="Nome del giocatore ' + (i + 1) + '"></label>').join("") + "</div>" +
+    '<div class="two"><div><h2>Mani</h2>' + stepper("hands", S.hands) +
+    "</div><div><h2>Carte per mano</h2>" + stepper("cards", S.cards) + "</div></div>" +
+    "<h2>Tempo per giocata</h2>" +
+    '<div class="seg"><button data-act="timer" data-v="1" aria-pressed="' + S.timer + '">30 secondi</button><button data-act="timer" data-v="0" aria-pressed="' + !S.timer + '">Nessun limite</button></div>' +
+    "<h2>Livello di difficoltà</h2>" +
+    '<div class="forms">' + [1, 2, 3, 4, "misto"].map(v => '<button data-act="level" data-v="' + v + '" aria-pressed="' + (S.level === v) + '"><span class="num">' + (v === "misto" ? "?" : v) + "</span><span>" + FORMS[v] + "</span></button>").join("") + "</div>" +
+    '<button class="primary" data-act="start">Inizia la partita</button>' +
+    '<button class="linkbtn" data-act="rules">Regole del gioco</button></main>';
+}
+
+/* ---------- regole ---------- */
+const RULES_HTML = `
+<h1>Eleusi</h1>
+<p>Eleusi è un gioco che simula la scoperta scientifica. Fu inventato nel 1956 da Robert Abbott e reso celebre da Martin Gardner, che lo presentò come un modello del ragionamento induttivo, il cuore del metodo scientifico.</p>
+<p>Qui il computer fa la parte della Natura, o del demiurgo: pensa in segreto una legge. I giocatori sono gli scienziati. Ogni carta calata è un esperimento, e la risposta “giusta” o “sbagliata” è il risultato. Osservando la fila delle carte giuste e quelle sbagliate, i giocatori formulano ipotesi, le mettono alla prova e le correggono. Chi capisce la legge sa prevedere quali carte saranno giuste, e questo gli fa guadagnare punti. Alla fine di ogni mano la legge viene rivelata.</p>
+<h1>Le leggi di natura</h1>
+<p>Il computer sceglie in segreto una <b>legge</b> che stabilisce quali carte si possono calare. Ogni carta è un numero da 1 a 99 con un colore: rosso, blu o giallo. Una carta già sul tavolo non si può calare di nuovo.</p>
+<ul>
+<li><b>X</b> è la carta che si sta calando;</li>
+<li><b>P</b> è l’ultima carta della fila;</li>
+<li><b>PP</b> è la penultima carta della fila;</li>
+<li><b>N</b> è un numero fisso da 1 a 99 scelto dal computer.</li>
+</ul>
+<h2>Regole semplici</h2>
+<ul>
+<li>X è uguale / diverso da …</li>
+<li>X è maggiore / minore di …</li>
+<li>X è compreso / non compreso fra … e … (estremi inclusi)</li>
+<li>X è / non è il successivo di P o di PP (p. es. dopo 17 viene 18)</li>
+<li>X è / non è il precedente di P o di PP (p. es. prima di 17 viene 16)</li>
+<li>X è pari / dispari</li>
+<li>X contiene / non contiene la cifra … (da 0 a 9)</li>
+<li>X ha lo stesso / un diverso colore di P, di PP o di un colore dato</li>
+</ul>
+<p>Al posto dei puntini può esserci N, P oppure PP. «Maggiore» e «minore» escludono il numero uguale. Non ci sono calcoli da fare.</p>
+<h2>Regole composte</h2>
+<ul>
+<li>Due regole semplici unite da E oppure da O.<br><span class="ex">Esempi: «X è dispari E minore di 50»; «X è uguale a 40 O contiene la cifra 7».</span><br>O significa “almeno una delle due”: una carta che le rispetta entrambe va bene.</li>
+<li>Due regole che si alternano: le carte della fila seguono a turno la prima e la seconda. Ciascuna delle due può essere semplice o unita da E / O.<br><span class="ex">Esempi: «1) X è rosso; 2) X è minore di 30»; «1) X è pari E giallo; 2) X è dispari O contiene la cifra 0».</span></li>
+</ul>
+<h2>Livelli di difficoltà</h2>
+<ol>
+<li>Una proprietà di X da sola. <span class="ex">Es. «X è pari».</span></li>
+<li>Una relazione con P o PP. <span class="ex">Es. «X ha un colore diverso da PP».</span></li>
+<li>Due regole unite da E oppure da O.</li>
+<li>Due regole, semplici o composte, che si alternano.</li>
+</ol>
+<p>I livelli 1 e 2 sono adatti ai principianti. Nel livello “misto”, il più difficile, a ogni mano il computer sceglie a caso fra i livelli 3 e 4.</p>
+<h2>Le carte iniziali</h2>
+<p>All’inizio il computer mette in fila due carte, bordate di verde, che rispettano già la legge. È come se la fila fosse cominciata prima e se ne vedesse solo la fine.</p>
+<p>Se a un certo punto nessuna carta rimasta può rispettare la legge, il computer avvisa e mette in fila due nuove carte iniziali, anch’esse giuste. Le carte già calate restano sul tavolo, e il giocatore di turno riparte da lì.</p>
+<p>Il computer sceglie solo leggi che non si bloccano dopo poche carte. Inoltre la legge non deve accettare troppe carte, altrimenti anche chi gioca a caso indovina spesso: ai livelli 1 e 2 accetta al massimo circa metà delle carte, ai livelli 3 e 4 in media circa una carta su quattro (fra il 10% e il 35%).</p>
+<p>Ai livelli 3 e 4 la legge deve anche resistere all’imitazione: il computer scarta le leggi in cui chi cala sempre una carta simile a una già giusta (stesso colore, stessa parità, numero vicino) indovinerebbe più di una volta su tre. Per fare punti bisogna capire la legge, non basta copiare.</p>
+<hr>
+<h1>Come si gioca</h1>
+<p>A ogni mano il computer sceglie una nuova legge segreta. A turno ciascun giocatore cala una carta sola, oppure una sequenza di 2 o 3 carte. Ha 30 secondi per decidere: allo scadere suona un bip di avviso.</p>
+<p>Le carte giuste entrano nella fila, che scende dall’alto verso il basso. Le carte sbagliate si mettono a destra dell’ultima carta della fila. Una sequenza è giusta solo se lo sono tutte le sue carte. Se è sbagliata, le sue carte restano raggruppate in un riquadro bordato di rosso, e il computer non dice quali erano sbagliate.</p>
+<p>Ogni giocatore ha un simbolo (● ▲ ■ ◆ ★ ✚) che compare sulle carte che cala.</p>
+<p>Per ogni giocata si ottengono questi punti:</p>
+<table><tr><th>Giocata</th><th>Se giusta</th><th>Se sbagliata</th></tr>
+<tr><td>1 carta</td><td>+1</td><td>0</td></tr><tr><td>sequenza di 2</td><td>+3</td><td>−1</td></tr><tr><td>sequenza di 3</td><td>+6</td><td>−2</td></tr></table>
+<h2>Fine della mano e della partita</h2>
+<p>Quando sono state calate 24 carte (o il diverso numero scelto a inizio partita), giuste o sbagliate, il computer avvisa che è l’ultimo giro. La mano finisce quando ha calato l’ultimo giocatore del giro, così tutti hanno calato lo stesso numero di volte. Il computer rivela la legge e la mano successiva la comincia un altro giocatore.</p>
+<p>La partita finisce dopo l’ultima mano: vince chi ha più punti.</p>
+<h2>Mani e carte per mano</h2>
+<p>Prima di iniziare si scelgono due numeri:</p>
+<ul>
+<li><b>Mani</b>: quante leggi diverse bisogna scoprire. A ogni mano il computer pensa una legge nuova, e la partita finisce dopo l’ultima mano. Il valore proposto è uguale al numero dei giocatori, perché ogni mano la comincia un giocatore diverso e così ognuno ne comincia una. Se c’è poco tempo si possono scegliere meno mani: per esempio 6 giocatori possono giocare solo 3 mani.</li>
+<li><b>Carte per mano</b>: dopo quante carte calate la mano si avvia alla fine (di default 24, circa 12 minuti di gioco).</li>
+</ul>`;
+function openScores() {
+  closeRules();
+  const H = G.history, live = G.panel === "play" || G.panel === "loading";
+  const head = "<tr><th></th>" + H.map((h, i) => "<th>Mano " + (i + 1) + "</th>").join("") + (live ? '<th class="live">Mano ' + G.hand + " (in corso)</th>" : "") + "<th>Totale</th></tr>";
+  const rows = G.players.map((p, pi) => "<tr><td>" + p.sym + " " + esc(p.name) + "</td>" + H.map(h => "<td>" + fmtPts(h.pts[pi]) + "</td>").join("") +
+    (live ? '<td class="live">' + fmtPts(p.hand) + "</td>" : "") + '<td class="tot">' + fmtNum(p.total) + "</td></tr>").join("");
+  const laws = H.length ? '<h2>Le leggi scoperte</h2><ol class="laws">' + H.map((h, i) => "<li>Mano " + (i + 1) + ", cominciata da " + G.players[h.starter].sym + " " + esc(G.players[h.starter].name) +
+    '<p class="law">' + h.rule + "</p></li>").join("") + "</ol>" : '<p class="muted">Le leggi compariranno qui alla fine di ogni mano.</p>';
+  document.body.insertAdjacentHTML("beforeend", '<div class="overlay" id="ov" role="dialog" aria-label="Punteggi"><div class="inner"><div class="top"><button data-act="close">Chiudi</button></div>' +
+    "<h1>Punteggi</h1><p>Mano " + Math.min(G.hand, G.nHands) + " di " + G.nHands + '</p><div class="sheet"><table>' + head + rows + "</table></div>" + laws +
+    '<button class="full" data-act="close" style="margin-top:24px">Chiudi</button></div></div>');
+}
+function openRules() {
+  closeRules();
+  document.body.insertAdjacentHTML("beforeend", '<div class="overlay" id="ov" role="dialog" aria-label="Regole"><div class="inner"><div class="top"><button data-act="close">Chiudi</button></div>' +
+    RULES_HTML + '<button class="full" data-act="close" style="margin-top:24px">Chiudi</button></div></div>');
+}
+function closeRules() { const o = document.getElementById("ov"); if (o) o.remove(); }
+
+/* ---------- comandi ---------- */
+function digit(d) {
+  d = String(d);
+  if (comp.num.length >= 2) comp.num = d === "0" ? "" : d;
+  else if (comp.num === "" && d === "0") return;
+  else comp.num += d;
+  renderPanel();
+}
+function backspace() {
+  if (comp.num) comp.num = comp.num.slice(0, -1);
+  else if (comp.col !== null) comp.col = null;
+  else if (comp.seq.length) { const c = comp.seq.pop(); comp.num = String(c.n); comp.col = c.c; }
+  renderPanel();
+}
+function addToSeq() { if (!curComplete() || comp.seq.length >= 2) return; comp.seq.push({ n: +comp.num, c: comp.col }); comp.num = ""; comp.col = null; renderPanel(); }
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
+  const act = b.dataset.act;
+  switch (act) {
+    case "rules": pauseTimer(); openRules(); break;
+    case "scores": pauseTimer(); openScores(); break;
+    case "close": closeRules(); resumeTimer(); break;
+    case "n": S.n = +b.dataset.v; S.hands = S.n; saveSetup(); renderSetup(); break;   // una mano a testa: ognuno ne comincia una
+    case "step": {
+      const k = b.dataset.k, lim = k === "hands" ? [1, 10] : [10, 60], st = k === "hands" ? 1 : 2;
+      S[k] = Math.max(lim[0], Math.min(lim[1], S[k] + st * +b.dataset.d)); saveSetup(); renderSetup(); break;
+    }
+    case "timer": S.timer = b.dataset.v === "1"; saveSetup(); renderSetup(); break;
+    case "level": S.level = b.dataset.v === "misto" ? "misto" : +b.dataset.v; saveSetup(); renderSetup(); break;
+    case "start": initAudio(); saveSetup(); startGame(); break;
+    case "d": if (G && G.panel === "play") digit(b.dataset.d); break;
+    case "col": if (G && G.panel === "play") { comp.col = +b.dataset.c; renderPanel(); } break;
+    case "back": backspace(); break;
+    case "add": addToSeq(); break;
+    case "play": doPlay(); break;
+    case "unseq": comp.seq.splice(+b.dataset.i, 1); renderPanel(); break;
+    case "next":
+      if (G.hand >= G.nHands) { G.panel = "final"; G.last = null; renderGame(); }
+      else { G.hand++; startHand(); }
+      break;
+    case "replay": G.players.forEach(p => { p.total = 0; p.hand = 0; }); G.hand = 1; G.history = []; startHand(); break;
+    case "setup": stopTimer(); clearGame(); renderSetup(); break;
+    case "fs": toggleFS(); break;
+    case "quit":
+      if (quitArmed) { quitArmed = false; clearTimeout(quitTimer); stopTimer(); clearGame(); renderSetup(); }
+      else { quitArmed = true; b.textContent = "Conferma"; quitTimer = setTimeout(() => { quitArmed = false; if (b.isConnected) b.textContent = "Esci"; }, 3000); }
+      break;
+  }
+});
+document.addEventListener("input", e => {
+  const i = e.target.dataset.name; if (i == null) return;
+  S.names[+i] = e.target.value; saveSetup();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { if (document.getElementById("ov")) { closeRules(); resumeTimer(); } return; }
+  if (!G || G.panel !== "play" || document.getElementById("ov") || e.target.tagName === "INPUT") return;
+  if (/^[0-9]$/.test(e.key)) digit(e.key);
+  else if (e.key === "Backspace") backspace();
+  else if (e.key === "Enter") { e.preventDefault(); const t = comp.seq.length + (curComplete() ? 1 : 0); if (t > 0 && (curComplete() || (comp.num === "" && comp.col === null))) doPlay(); }
+  else if (e.key === "+") addToSeq();
+  else if (e.key === "r") { comp.col = 0; renderPanel(); }
+  else if (e.key === "b") { comp.col = 1; renderPanel(); }
+  else if (e.key === "g") { comp.col = 2; renderPanel(); }
+});
+
+installIcons();
+if (!loadGame()) renderSetup();
+</script>
+</body>
+</html>
+
+</body></html>
