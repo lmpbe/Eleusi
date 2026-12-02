@@ -393,7 +393,7 @@ try { const saved = JSON.parse(localStorage.getItem("eleusi-setup") || "null"); 
 function saveSetup() { try { localStorage.setItem("eleusi-setup", JSON.stringify(S)); } catch (e) {} }
 
 /* ---------- stato di gioco ---------- */
-const TURN_SECS = 30;
+const TURN_SECS = 60;
 let G = null, comp = { seq: [], num: "", col: null }, quitArmed = false, quitTimer = null;
 const $app = document.getElementById("app");
 const curIdx = () => (G.startIdx + G.turn) % G.players.length;
@@ -681,7 +681,7 @@ function renderSetup() {
     '<div class="two"><div><h2>Mani</h2>' + stepper("hands", S.hands) +
     "</div><div><h2>Carte per mano</h2>" + stepper("cards", S.cards) + "</div></div>" +
     "<h2>Tempo per giocata</h2>" +
-    '<div class="seg"><button data-act="timer" data-v="1" aria-pressed="' + S.timer + '">30 secondi</button><button data-act="timer" data-v="0" aria-pressed="' + !S.timer + '">Nessun limite</button></div>' +
+    '<div class="seg"><button data-act="timer" data-v="1" aria-pressed="' + S.timer + '">1 minuto</button><button data-act="timer" data-v="0" aria-pressed="' + !S.timer + '">Nessun limite</button></div>' +
     "<h2>Livello di difficoltà</h2>" +
     '<div class="forms">' + [1, 2, 3, 4, "misto"].map(v => '<button data-act="level" data-v="' + v + '" aria-pressed="' + (S.level === v) + '"><span class="num">' + (v === "misto" ? "?" : v) + "</span><span>" + FORMS[v] + "</span></button>").join("") + "</div>" +
     '<button class="primary" data-act="start">Inizia la partita</button>' +
@@ -733,7 +733,7 @@ const RULES_HTML = `
 <p>Ai livelli 3 e 4 la legge deve anche resistere all’imitazione: il computer scarta le leggi in cui chi cala sempre una carta simile a una già giusta (stesso colore, stessa parità, numero vicino) indovinerebbe più di una volta su tre. Per fare punti bisogna capire la legge, non basta copiare.</p>
 <hr>
 <h1>Come si gioca</h1>
-<p>A ogni mano il computer sceglie una nuova legge segreta. A turno ciascun giocatore cala una carta sola, oppure una sequenza di 2 o 3 carte. Ha 30 secondi per decidere: allo scadere suona un bip di avviso.</p>
+<p>A ogni mano il computer sceglie una nuova legge segreta. A turno ciascun giocatore cala una carta sola, oppure una sequenza di 2 o 3 carte. Ha 1 minuto per decidere: allo scadere suona un bip di avviso.</p>
 <p>Le carte giuste entrano nella fila, che scende dall’alto verso il basso. Le carte sbagliate si mettono a destra dell’ultima carta della fila. Una sequenza è giusta solo se lo sono tutte le sue carte. Se è sbagliata, le sue carte restano raggruppate in un riquadro bordato di rosso, e il computer non dice quali erano sbagliate.</p>
 <p>Ogni giocatore ha un simbolo (● ▲ ■ ◆ ★ ✚) che compare sulle carte che cala.</p>
 <p>Toccando il tavolo spariscono scritte e tastiera, e lo schermo mostra solo le carte; toccandolo di nuovo la tastiera ricompare.</p>
